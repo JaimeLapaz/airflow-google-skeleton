@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from datetime import datetime
 
-from platform.specs import (
+from data_platform.specs import (
     DagConfig,
     GcpConfig,
     IngestNodeSpec,

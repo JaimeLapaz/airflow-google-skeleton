@@ -6,9 +6,11 @@ from airflow.providers.google.cloud.operators.dataplex import (
     DataplexGetDataQualityScanResultOperator,
     DataplexRunDataQualityScanOperator,
 )
-from airflow.providers.google.cloud.sensors.dataplex import DataplexDataQualityJobStatusSensor
+from airflow.providers.google.cloud.sensors.dataplex import (
+    DataplexDataQualityJobStatusSensor,
+)
 
-from platform.specs import PipelineSpec
+from data_platform.specs import PipelineSpec
 
 
 @task_group(group_id="quality")

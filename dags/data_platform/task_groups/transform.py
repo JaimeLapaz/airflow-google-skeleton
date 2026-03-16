@@ -5,10 +5,12 @@ from airflow.providers.google.cloud.operators.dataform import (
     DataformCreateCompilationResultOperator,
     DataformCreateWorkflowInvocationOperator,
 )
-from airflow.providers.google.cloud.sensors.dataform import DataformWorkflowInvocationStateSensor
+from airflow.providers.google.cloud.sensors.dataform import (
+    DataformWorkflowInvocationStateSensor,
+)
 from google.cloud.dataform_v1beta1.types import WorkflowInvocation
 
-from platform.specs import PipelineSpec
+from data_platform.specs import PipelineSpec
 
 
 @task_group(group_id="transform")

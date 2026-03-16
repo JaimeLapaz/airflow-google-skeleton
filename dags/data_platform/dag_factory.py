@@ -4,10 +4,10 @@ from airflow import DAG
 from airflow.models.baseoperator import chain
 from airflow.operators.empty import EmptyOperator
 
-from platform.specs import PipelineSpec
-from platform.task_groups.ingest import build_ingest_group
-from platform.task_groups.quality import build_quality_group
-from platform.task_groups.transform import build_transform_group
+from data_platform.specs import PipelineSpec
+from data_platform.task_groups.ingest import build_ingest_group
+from data_platform.task_groups.quality import build_quality_group
+from data_platform.task_groups.transform import build_transform_group
 
 
 def build_dag(spec: PipelineSpec) -> DAG:

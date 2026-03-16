@@ -2,12 +2,20 @@ from __future__ import annotations
 
 from airflow.decorators import task_group
 from airflow.operators.empty import EmptyOperator
-from airflow.providers.google.cloud.operators.cloud_run import CloudRunExecuteJobOperator
-from airflow.providers.google.cloud.operators.dataproc import DataprocCreateBatchOperator
-from airflow.providers.google.cloud.operators.dataflow import DataflowStartFlexTemplateOperator
-from airflow.providers.google.cloud.transfers.gcs_to_bigquery import GCSToBigQueryOperator
+from airflow.providers.google.cloud.operators.cloud_run import (
+    CloudRunExecuteJobOperator,
+)
+from airflow.providers.google.cloud.operators.dataproc import (
+    DataprocCreateBatchOperator,
+)
+from airflow.providers.google.cloud.operators.dataflow import (
+    DataflowStartFlexTemplateOperator,
+)
+from airflow.providers.google.cloud.transfers.gcs_to_bigquery import (
+    GCSToBigQueryOperator,
+)
 
-from platform.specs import IngestNodeSpec, PipelineSpec
+from data_platform.specs import IngestNodeSpec, PipelineSpec
 
 
 def _gcs_uri_to_bucket_and_object(uri: str) -> tuple[str, str]:
@@ -37,7 +45,9 @@ def build_one_ingest_node(node: IngestNodeSpec, spec: PipelineSpec):
             destination_project_dataset_table=node.config["target"],
             source_format=node.config.get("source_format", "AVRO"),
             write_disposition=node.config.get("write_disposition", "WRITE_APPEND"),
-            create_disposition=node.config.get("create_disposition", "CREATE_IF_NEEDED"),
+            create_disposition=node.config.get(
+                "create_disposition", "CREATE_IF_NEEDED"
+            ),
             schema_object=node.config.get("schema_object"),
             **common,
         )
@@ -94,7 +104,9 @@ def build_ingest_group(spec: PipelineSpec):
             tasks_by_id[dependency_id] >> current
 
     nodes_with_children = {dep for node in nodes for dep in node.depends_on}
-    leaf_tasks = [tasks_by_id[node.id] for node in nodes if node.id not in nodes_with_children]
+    leaf_tasks = [
+        tasks_by_id[node.id] for node in nodes if node.id not in nodes_with_children
+    ]
     if leaf_tasks:
         for task in leaf_tasks:
             task >> end
